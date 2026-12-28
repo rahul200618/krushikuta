@@ -17,6 +17,7 @@ import { Route as ExamDashboardRouteImport } from './routes/exam-dashboard'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AoAao2027RouteImport } from './routes/ao-aao-2027'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -82,6 +83,11 @@ const ContactRoute = ContactRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AoAao2027Route = AoAao2027RouteImport.update({
+  id: '/ao-aao-2027',
+  path: '/ao-aao-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ao-aao-2027': typeof AoAao2027Route
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ao-aao-2027': typeof AoAao2027Route
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/exam-dashboard': typeof ExamDashboardRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/ao-aao-2027': typeof AoAao2027Route
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
@@ -340,6 +349,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ao-aao-2027'
     | '/blog'
     | '/contact'
     | '/courses'
@@ -376,6 +386,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ao-aao-2027'
     | '/contact'
     | '/courses'
     | '/exam-dashboard'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/ao-aao-2027'
     | '/blog'
     | '/contact'
     | '/courses'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AoAao2027Route: typeof AoAao2027Route
   BlogRoute: typeof BlogRouteWithChildren
   ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
@@ -519,6 +532,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ao-aao-2027': {
+      id: '/ao-aao-2027'
+      path: '/ao-aao-2027'
+      fullPath: '/ao-aao-2027'
+      preLoaderRoute: typeof AoAao2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -763,6 +783,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AoAao2027Route: AoAao2027Route,
   BlogRoute: BlogRouteWithChildren,
   ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,

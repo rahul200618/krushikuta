@@ -166,12 +166,14 @@ function RootComponent() {
   const isAuthPage = routerState.location.pathname === '/ao/aao/auth';
   const isExamDashboard = routerState.location.pathname === '/exam-dashboard' || routerState.location.pathname === '/exam-dashboard/' || routerState.location.pathname === '/ao/aao' || routerState.location.pathname === '/ao/aao/';
   const isExamSubPage = isExamPage && !isExamDashboard && !isAuthPage;
+  const isAoAao2027Page = routerState.location.pathname.startsWith('/ao-aao-2027');
+  const hideNavbar = isAdminPage || isAuthPage || isExamSubPage || isAoAao2027Page;
 
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster position="top-center" expand={false} richColors />
-      {!isAdminPage && !isAuthPage && !isExamSubPage && <Navbar isExamPage={isExamPage} />}
-      <main className={(!isAdminPage && !isAuthPage && !isExamSubPage) ? "pt-16 md:pt-20" : ""}>
+      {!hideNavbar && <Navbar isExamPage={isExamPage} />}
+      <main className={!hideNavbar ? "pt-16 md:pt-20" : ""}>
         <Outlet />
       </main>
       {!isAdminPage && !isExamPage && <Footer />}
