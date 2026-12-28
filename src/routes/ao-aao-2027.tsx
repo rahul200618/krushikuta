@@ -308,7 +308,7 @@ function AoAao2027Page() {
                   variant="outline"
                   className="border-2 border-amber-600 bg-amber-50 hover:bg-amber-100 text-[#4a3508] font-semibold h-12 px-6 rounded-md text-sm sm:text-base"
                 >
-                  <Link to="/register" search={{ service: "ao-aao-bank-exam" }}>
+                  <Link to="/exam-dashboard">
                     Start Free Mock Test
                     <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Link>
@@ -325,13 +325,6 @@ function AoAao2027Page() {
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Share this notice on WhatsApp
                 </a>
-                <span className="hidden sm:inline text-border" aria-hidden="true">
-                  |
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
-                  Verify final details with official notification
-                </span>
               </div>
             </div>
 
@@ -924,14 +917,13 @@ function AoAao2027Page() {
                   size="lg"
                   className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-[#1b2e1f] font-bold h-13 px-8 rounded-md text-sm sm:text-base shadow-sm"
                 >
-                  <Link to="/register" search={{ service: "ao-aao-bank-exam" }}>
+                  <Link to="/exam-dashboard">
                     ATTEMPT FREE MOCK TEST
                     <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
                   </Link>
                 </Button>
                 <p className="text-[11px] text-white/75 max-w-xs lg:text-right">
-                  Uses the existing AO / AAO Exam Prep registration flow to enable test &amp;
-                  coaching access.
+                  Opens the Exam Dashboard where you can access free and mock tests.
                 </p>
               </div>
             </div>
@@ -1001,13 +993,13 @@ function AoAao2027Page() {
         </div>
       </section>
 
-      {/* SECTION 8: PORTAL SUMMARY & MANDATORY DISCLAIMER BAND */}
+      {/* SECTION 8: PORTAL SUMMARY & QUICK LINKS */}
       <section
-        aria-label="AO and AAO 2027 portal disclaimer and quick links"
-        className="bg-[#f4f7f4] border-t-2 border-[#14532d] -mb-20"
+        aria-label="AO and AAO 2027 portal summary and quick links"
+        className="bg-[#f4f7f4] border-t-2 border-[#14532d]"
       >
         <div className="container-px mx-auto max-w-6xl py-10">
-          <div className="grid md:grid-cols-12 gap-8 pb-8 border-b border-border">
+          <div className="grid md:grid-cols-12 gap-8">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3 mb-3">
                 <img src={logoImage} alt="Krishikuta Logo" className="h-10 w-auto object-contain" />
@@ -1095,16 +1087,6 @@ function AoAao2027Page() {
                   </li>
                 </ul>
               </div>
-            </div>
-          </div>
-
-          <div className="pt-6">
-            <div className="rounded-md bg-white border border-border p-4 text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
-              <strong className="text-[#0f2e1c] font-semibold">Disclaimer:</strong> This platform
-              provides independent examination information and preparation resources. It is not
-              affiliated with or operated by the Government of Karnataka. Candidates must verify
-              examination dates, eligibility requirements and recruitment updates through the
-              relevant official government notifications.
             </div>
           </div>
         </div>
